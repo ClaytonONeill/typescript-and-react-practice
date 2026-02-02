@@ -1,6 +1,9 @@
 // Hooks
 import useCourses from "../hooks/useCourses";
 
+// Components
+import CoursesTable from "../component/CoursesTable";
+
 export default function CoursesPage() {
   const { courseData, loading, error } = useCourses();
 
@@ -16,9 +19,7 @@ export default function CoursesPage() {
 
   return (
     <div>
-      {courseData.map((course) => (
-        <p>{JSON.stringify(course)}</p>
-      ))}
+      <CoursesTable tableData={courseData} />
     </div>
   );
 }

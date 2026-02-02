@@ -47,8 +47,20 @@ export default function useCourses() {
   }, []);
 
   const filteredCourseData = useMemo(() => {
-    return courseData.filter((course) => {});
-  }, [courseData, statusFilter]);
+    return courseData.filter((course) => {
+      if (statusFilter && course.status !== statusFilter) {
+        return false;
+      }
+
+      if (
+        instructorFilter &&
+        !course.instructor.toLowerCase().includes(instructorFilter)
+      ) {
+        return false;
+      }
+      return true;
+    });
+  }, [courseData, statusFilter, instructorFilter]);
 
   // Setup sorting - relies on filtered content
 
@@ -57,7 +69,7 @@ export default function useCourses() {
   // Setup page cleanup for filter or sorting changes (reset page to 1)
 
   return {
-    courseData,
+    courseData: filteredCourseData,
     loading,
     error,
   };
