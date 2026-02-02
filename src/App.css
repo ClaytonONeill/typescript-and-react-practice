@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.pre-json {
+  background-color: #1e1e1e; /* dark editor vibe */
+  color: #d4d4d4; /* soft light text */
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  font-family: "Fira Code", "Consolas", "Monaco", monospace;
+  font-size: 0.9rem;
+  line-height: 1.5;
+
+  white-space: pre-wrap; /* wrap long lines */
+  word-break: break-word;
+
+  overflow-x: auto; /* horizontal scroll if needed */
+  max-width: 100%;
+  text-align: left;
+  line-height: 2rem;
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
